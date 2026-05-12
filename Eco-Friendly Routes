@@ -1,0 +1,112 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(EcoRoutesApp());
+
+class EcoRoutesApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Eco-Friendly Routes',
+      theme: ThemeData(
+        primarySwatch: Colors.green,
+        visualDensity: VisualDensity.adaptivePlatformDensity,
+      ),
+      home: RoutesHomePage(),
+    );
+  }
+}
+
+class RoutesHomePage extends StatelessWidget {
+  final List<RouteInfo> routes = [
+    RouteInfo(
+      name: 'City Park Walk',
+      description: 'Explore the beautiful city park with eco-friendly paths and lush greenery.',
+    ),
+    RouteInfo(
+      name: 'Riverside Bicycle Ride',
+      description: 'Enjoy a peaceful bicycle ride along the river, enjoying nature and fresh air.',
+    ),
+    RouteInfo(
+      name: 'Mountain Trail Hike',
+      description: 'Tackle the scenic mountain trail suitable for eco-conscious hikers.',
+    ),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('Eco-Friendly Routes'),
+      ),
+      body: ListView.builder(
+        itemCount: routes.length,
+        itemBuilder: (context, index) {
+          final route = routes[index];
+          return Card(
+            margin: EdgeInsets.all(10),
+            child: ListTile(
+              leading: Icon(Icons.park, color: Colors.green),
+              title: Text(route.name, style: TextStyle(fontWeight: FontWeight.bold)),
+              subtitle: Text(route.description),
+              trailing: Icon(Icons.arrow_forward),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => RouteDetailPage(route: route),
+                  ),
+                );
+              },
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class RouteInfo {
+  final String name;
+  final String description;
+
+  RouteInfo({required this.name, required this.description});
+}
+
+class RouteDetailPage extends StatelessWidget {
+  final RouteInfo route;
+
+  RouteDetailPage({required this.route});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(route.name),
+      ),
+      body: Padding(
+        padding: EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              route.name,
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+            ),
+            SizedBox(height: 10),
+            Text(
+              route.description,
+              style: TextStyle(fontSize: 16),
+            ),
+            SizedBox(height: 20),
+            ElevatedButton.icon(
+              onPressed: () {
+              },
+              icon: Icon(Icons.navigation),
+              label: Text('Start Route'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
